@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENDAHULUAN SISTEM SEPEDA MOTOR</title>
+    <style>
+        /* CSS Murni, Tanpa Bootstrap */
+        :root {
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            --gradient-7: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient-8: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient-1);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 40px 20px;
+            min-height: calc(100vh - 100px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -10px;
+        }
+
+        .col-lg-6, .col-md-12 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .col-lg-6, .col-md-12 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        /* Chapter Cards */
+        .chapter-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+        .chapter-card:nth-child(1) { animation-delay: 0.1s; }
+        .chapter-card:nth-child(2) { animation-delay: 0.2s; }
+        .chapter-card:nth-child(3) { animation-delay: 0.3s; }
+        .chapter-card:nth-child(4) { animation-delay: 0.4s; }
+        .chapter-card:nth-child(5) { animation-delay: 0.5s; }
+        .chapter-card:nth-child(6) { animation-delay: 0.6s; }
+        .chapter-card:nth-child(7) { animation-delay: 0.7s; }
+        .chapter-card:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+        .chapter-card:nth-child(1)::before { background: var(--gradient-1); }
+        .chapter-card:nth-child(2)::before { background: var(--gradient-2); }
+        .chapter-card:nth-child(3)::before { background: var(--gradient-3); }
+        .chapter-card:nth-child(4)::before { background: var(--gradient-4); }
+        .chapter-card:nth-child(5)::before { background: var(--gradient-5); }
+        .chapter-card:nth-child(6)::before { background: var(--gradient-6); }
+        .chapter-card:nth-child(7)::before { background: var(--gradient-7); }
+        .chapter-card:nth-child(8)::before { background: var(--gradient-8); }
+
+        .chapter-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .chapter-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .chapter-card:nth-child(1) .chapter-icon { background: var(--gradient-1); }
+        .chapter-card:nth-child(2) .chapter-icon { background: var(--gradient-2); }
+        .chapter-card:nth-child(3) .chapter-icon { background: var(--gradient-3); }
+        .chapter-card:nth-child(4) .chapter-icon { background: var(--gradient-4); }
+        .chapter-card:nth-child(5) .chapter-icon { background: var(--gradient-5); }
+        .chapter-card:nth-child(6) .chapter-icon { background: var(--gradient-6); }
+        .chapter-card:nth-child(7) .chapter-icon { background: var(--gradient-7); }
+        .chapter-card:nth-child(8) .chapter-icon { background: var(--gradient-8); }
+
+        .chapter-card:hover .chapter-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .chapter-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .chapter-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideIn 0.4s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background: var(--gradient-5);
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .content-section {
+            margin-bottom: 25px;
+        }
+
+        .content-section h3 {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .content-section p {
+            color: #666;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .content-section ol {
+            color: #666;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+        .content-section ol li {
+            margin-bottom: 10px;
+        }
+
+        .system-type-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #fa709a;
+        }
+        .system-type-card h4 {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .system-type-card p {
+            color: #666;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .content-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .content-section h4 {
+            color: #444;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .content-section h5 {
+            color: #555;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-motorcycle" style="font-family: 'Font Awesome 5 Free'; font-weight: 900;">🏍️</i>
+            <h1>PENDAHULUAN SISTEM SEPEDA MOTOR</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(1)">
+                        <div class="chapter-icon">⛽</div>
+                        <h3 class="chapter-title">Sistem Bahan Bakar Karburator dan Injeksi Sepeda Motor</h3>
+                        <p class="chapter-description">Memahami prinsip kerja sistem bahan bakar mulai dari karburator hingga sistem injeksi modern yang lebih efisien.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(2)">
+                        <div class="chapter-icon">🛢</div>
+                        <h3 class="chapter-title">Sistem Pelumasan dan Pendinginan Sepeda Motor</h3>
+                        <p class="chapter-description">Pentingnya oli dan sistem pendinginan untuk menjaga performa dan umur mesin sepeda motor.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(3)">
+                        <div class="chapter-icon">⚡</div>
+                        <h3 class="chapter-title">Sistem Pengapian</h3>
+                        <p class="chapter-description">Komponen dan cara kerja sistem pengapian yang menghasilkan percikan api untuk pembakaran bahan bakar.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(4)">
+                        <div class="chapter-icon">🔌</div>
+                        <h3 class="chapter-title">Sistem Kelistrikan Sepeda Motor</h3>
+                        <p class="chapter-description">Seluk-beluk sistem kelistrikan dari aki, lampu, hingga komponen elektronik modern.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(5)">
+                        <div class="chapter-icon">⚙️</div>
+                        <h3 class="chapter-title">Sistem Transmisi dan Kopling</h3>
+                        <p class="chapter-description">Mekanisme perpindahan daya dari mesin ke roda belakang melalui transmisi dan kopling.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(6)">
+                        <div class="chapter-icon">🛑</div>
+                        <h3 class="chapter-title">Sistem Suspensi dan Rem</h3>
+                        <p class="chapter-description">Komponen penunjang kenyamanan dan keselamatan berkendara dengan suspensi dan sistem pengereman.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(7)">
+                        <div class="chapter-icon">⚙️</div>
+                        <h3 class="chapter-title">Mesin</h3>
+                        <p class="chapter-description">Jantung sepeda motor: prinsip kerja mesin 2 tak dan 4 tak beserta komponen utamanya.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-12">
+                    <div class="chapter-card" onclick="openChapter(8)">
+                        <div class="chapter-icon">🛣️</div>
+                        <h3 class="chapter-title">Sistem Kemudi, Rangka, dan Ban</h3>
+                        <p class="chapter-description">Struktur dan komponen yang mendukung kendali dan stabilitas sepeda motor saat berkendara.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="chapterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Judul Bab</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript Murni, Tanpa jQuery atau Bootstrap
+        function openChapter(chapterId) {
+            console.log("Membuka bab:", chapterId); // Untuk debugging
+            let title, content;
+
+            switch(chapterId) {
+                case 1:
+                    title = "Sistem Bahan Bakar Karburator dan Injeksi Sepeda Motor";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan fungsi</h3>
+                            <p>Sistem bahan bakar adalah rangkaian komponen pada sepeda motor yang berfungsi untuk menyimpan, menyalurkan, dan mencampurkan bahan bakar dengan udara dalam perbandingan tertentu sebelum masuk ke ruang bakar untuk proses pembakaran.</p>
+                            <p>Fungsi sistem bahan bakar adalah untuk memastikan mesin memperoleh suplai bahan bakar yang bersih, cukup, dan sesuai kebutuhan agar motor bisa bekerja dengan optimal.</p>
+                        </div>
+                        <div class="content-section">
+                            <h3>Jenis-jenis Sistem (Konvensional vs Modern)</h3>
+                            <div class="system-type-card">
+                                <p>Sistem bahan bakar konvensional pada sepeda motor menggunakan karburator sebagai alat utama untuk mencampur bahan bakar dengan udara. Karburator bekerja dengan prinsip mengubah bahan bakar cair menjadi kabut atau uap halus yang kemudian bercampur dengan udara secara proporsional sebelum masuk ke ruang bakar mesin. Penyaluran bahan bakar biasanya terjadi secara alami melalui gaya gravitasi tanpa bantuan pompa bahan bakar, sehingga aliran bahan bakar bergantung pada posisi karburator dan tangki. Pengaturan campuran bahan bakar dan udara dilakukan secara mekanis melalui berbagai komponen karburator seperti main jet dan skep gas, yang mengatur jumlah bahan bakar yang masuk sesuai kebutuhan mesin. Sistem ini mudah dirawat dan sederhana, namun kurang efisien dalam penggunaan bahan bakar serta menghasilkan emisi yang relatif lebih tinggi.</p>
+                            </div>
+                            <div class="system-type-card">
+                                <p>Sebaliknya, sistem bahan bakar modern menggunakan teknologi injeksi elektronik yang dikontrol oleh unit kontrol elektronik (ECU). Pada sistem ini, bahan bakar disemprotkan langsung ke ruang bakar atau saluran masuk oleh injektor dengan tekanan tinggi yang diatur secara presisi oleh ECU berdasarkan data dari berbagai sensor seperti sensor udara, temperatur, dan putaran mesin. Sistem injeksi ini mampu mengontrol jumlah bahan bakar yang disuplai secara otomatis dan optimal sesuai kondisi kerja mesin, sehingga menghasilkan pembakaran yang lebih efisien dan ramah lingkungan. Selain itu, penggunaan pompa bahan bakar bertekanan tinggi juga memungkinkan distribusi bahan bakar lebih stabil dan konsisten. Sistem modern ini biasanya dilengkapi dengan sensor dan perangkat elektronik lainnya yang membantu meningkatkan performa mesin serta menurunkan konsumsi bahan bakar dan emisi gas buang.</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 2:
+                    title = "Sistem Pelumasan dan Pendinginan Sepeda Motor";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan fungsi</h3>
+                            <p><strong>Sistem Pelumasan</strong> adalah serangkaian komponen yang berfungsi untuk mendistribusikan minyak pelumas (oli) ke seluruh bagian mesin yang bergerak dan saling bergesekan. Tujuannya adalah menciptakan lapisan tipis di antara permukaan logam untuk mencegah kontak langsung.</p>
+                            <p>Fungsi utama dari sistem pelumasan meliputi:</p>
+                            <ol>
+                                <li><strong>Mengurangi Gesekan dan Keausan (Pelumas Utama):</strong> Ini adalah fungsi primer. Oli menciptakan lapisan pelindung untuk mengurangi gesekan antar komponen bergerak (seperti piston, poros engkol, dan bearing), sehingga meminimalkan keausan dan memperpanjang umur mesin.</li>
+                                <li><strong>Sebagai Pendingin Sekunder:</strong> Oli menyerap panas yang dihasilkan oleh gesekan dan pembakaran, lalu membawanya ke bak oli (oil pan) atau oil cooler (pendingin oli) untuk dilepaskan ke udara.</li>
+                                <li><strong>Sebagai Perapat (Sealing):</strong> Oli membentuk lapisan perapat di antara dinding silinder dan piston, membantu mencegah kebocoran gas kompresi dan gas hasil pembakaran.</li>
+                                <li><strong>Pembersihan:</strong> Oli membawa kotoran, serpihan logam, dan residu karbon ke filter oli untuk disaring, menjaga kebersihan komponen internal mesin.</li>
+                                <li><strong>Mencegah Karat dan Korosi:</strong> Oli mengandung zat aditif yang melapisi permukaan logam, melindunginya dari kontak langsung dengan udara dan kelembapan.</li>
+                            </ol>
+                            <p><strong>Sistem pendinginan</strong> adalah mekanisme yang dirancang untuk menjaga suhu mesin tetap berada dalam batas suhu kerja yang ideal dengan melepaskan panas berlebih yang dihasilkan oleh proses pembakaran dan gesekan.</p>
+                            <p>Fungsi utama dari sistem pendinginan meliputi:</p>
+                            <ol>
+                                <li><strong>Menjaga Suhu Kerja Ideal (Stabilitas Termal):</strong> Fungsi utamanya adalah mencegah mesin menjadi terlalu panas (overheating), yang dapat menyebabkan kerusakan parah, pemuaian berlebihan pada komponen, dan penurunan kinerja oli. Sebaliknya, sistem ini juga memastikan mesin cepat mencapai suhu kerja optimal.</li>
+                                <li><strong>Menyerap dan Melepaskan Panas:</strong> Menggunakan media pendingin (udara atau cairan/ coolant) untuk menyerap panas dari bagian-bagian mesin yang sangat panas (terutama di sekitar ruang bakar) dan memindahkannya ke udara luar.</li>
+                                <li><strong>Meningkatkan Efisiensi:</strong> Mesin yang bekerja pada suhu optimal akan mencapai efisiensi pembakaran bahan bakar yang maksimal, mengurangi konsumsi bahan bakar, dan menurunkan emisi gas buang.</li>
+                                <li><strong>Mencegah Kerusakan Komponen:</strong> Suhu yang terkontrol mencegah komponen kritis (seperti kepala silinder, katup, dan piston) dari deformasi atau kerusakan struktural akibat panas ekstrem.</li>
+                            </ol>
+                        </div>
+                        <div class="content-section">
+                            <h3>Jenis-Jenis Sistem</h3>
+                            <h4>Sistem Pelumasan</h4>
+                            <div class="system-type-card">
+                                <h4>1. Sistem Percik (Splash System)</h4>
+                                <p>Sistem ini sangat sederhana dalam konstruksi, menjadikannya murah dan ringan. Karakteristik utamanya adalah keterbatasan efektivitas; oli disirkulasikan secara pasif melalui percikan (splash) dari komponen yang bergerak, bukan tekanan. Oleh karena itu, pelumasan tidak merata dan hanya cocok untuk mesin berkapasitas sangat kecil atau berkecepatan rendah, serta tidak efektif melumasi komponen yang jauh dari bak oli, meningkatkan risiko keausan pada kondisi beban tinggi.</p>
+                                </div>
+                            <div class="system-type-card">
+                                <h4>2. Sistem Campur (Mixing System) / Total Loss</h4>
+                                <p>Karakteristik khas sistem ini adalah penggunaan oli yang ikut terbakar bersama bahan bakar. Ini mengakibatkan produksi asap dari knalpot dan pemborosan oli (total loss), karena oli tidak didaur ulang. Meskipun konstruksinya sangat sederhana, tantangan utamanya adalah kesulitan dalam menentukan rasio campuran oli-bensin yang ideal untuk semua kondisi operasional (putaran mesin rendah hingga tinggi).</p>
+                            </div>
+                            <div class="system-type-card">
+                                <h4>3. Sistem Tekanan Penuh (Full Force Feed System)</h4>
+                                <p>Ini adalah sistem standar untuk mesin modern dan dicirikan oleh penggunaan pompa oli bertekanan untuk memastikan setiap komponen vital (bantalan, poros, dll.) menerima pelumasan yang merata dan kontinu. Karakteristik utamanya adalah kontrol tekanan yang ketat melalui katup pelepas tekanan (pressure relief valve) dan adanya filter oli berteknologi tinggi, yang secara signifikan memperpanjang usia mesin dan mendukung penggunaan oli berkinerja tinggi (sintetik).</p>
+                            </div>
+                            <div class="system-type-card">
+                                <h4>4. Sistem Karter Kering (Dry Sump System)</h4>
+                                <p>Karakteristik utama sistem ini adalah pemisahan total antara oli dan crankcase; oli ditampung di tangki terpisah. Sistem ini menggunakan dua pompa (satu untuk hisap, satu untuk tekan) dan dicirikan oleh keandalan pelumasan ekstrem dalam kondisi berkendara high-G (seperti cornering tajam atau akselerasi vertikal), serta memungkinkan desain mesin yang lebih kompak dan rendah untuk stabilitas kendaraan.</p>
+                            </div>
+                            <h4>Sistem Pendinginan</h4>
+                            <div class="system-type-card">
+                                <h4>1. Pendinginan Udara Alami (Natural Air Cooling System)</h4>
+                                <p>Sistem ini dicirikan oleh kesederhanaan mekanis karena tidak melibatkan pompa, cairan, atau radiator. Pendinginan sepenuhnya bergantung pada aliran udara yang melewati sirip (cooling fins). Karakteristik utamanya adalah bobot yang ringan dan perawatan yang minim, namun sangat rentan terhadap overheating ketika kendaraan berada dalam kondisi macet atau kecepatan rendah, karena tidak ada aliran udara yang cukup.</p>
+                            </div>
+                            <div class="system-type-card">
+                                <h4>2. Pendinginan Udara Paksa (Forced Air Cooling System)</h4>
+                                <p>Karakteristik utamanya adalah penambahan kipas yang digerakkan oleh mesin untuk menciptakan aliran udara bertekanan yang konstan. Meskipun masih menggunakan udara sebagai media pendingin, sistem ini lebih stabil saat macet dibandingkan pendinginan udara alami, menjadikannya pilihan ideal untuk motor dengan bodi tertutup (seperti skuter matik) yang membutuhkan pendinginan konsisten terlepas dari kecepatan laju kendaraan.</p>
+                            </div>
+                            <div class="system-type-card">
+                                <h4>3. Pendinginan Cairan (Liquid/Water Cooling System)</h4>
+                                <p>Sistem ini dicirikan oleh efisiensi termal tertinggi dan kontrol suhu yang paling presisi. Panas diserap oleh cairan (coolant) di water jacket dan dibuang melalui radiator. Karakteristik krusialnya adalah penggunaan Termostat untuk menjaga suhu ideal yang sempit, memastikan performa mesin optimal dan rendahnya emisi di berbagai kondisi. Namun, sistem ini lebih kompleks, lebih berat, dan membutuhkan perawatan berkala pada cairan pendingin dan komponen terkait.</p>
+                            </div>
+                            <div class="system-type-card">
+                                <h4>4. Pendinginan Oli (Oil Cooling System)</h4>
+                                <p>Sistem ini memiliki karakteristik hibrida, di mana oli pelumas juga berfungsi sebagai pendingin primer atau sekunder dan disirkulasikan melalui Oil Cooler (radiator kecil). Ini memberikan peningkatan kapasitas pendinginan yang signifikan dibandingkan pendinginan udara murni tanpa kompleksitas sistem cairan penuh. Umumnya, sistem ini lebih ringan daripada pendinginan cairan dan ideal untuk mesin berperforma tinggi yang didasarkan pada desain berpendingin udara.</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 3:
+                    title = "Sistem Pengapian";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan fungsi</h3>
+                            <p>Sistem pengapian adalah rangkaian komponen pada mesin pembakaran internal, khususnya mesin bensin, yang bertugas menghasilkan percikan api dari listrik bertegangan tinggi pada waktu yang tepat di dalam ruang bakar untuk menyalakan campuran bahan bakar dan udara, sehingga menghasilkan tenaga yang menggerakkan kendaraan.</p>
+                        </div>
+                        <div class="content-section">
+                            <h3>Jenis-Jenis Sistem Pengapian</h3>
+                            <div class="system-type-card">
+                                <h4>1. Sistem pengapian CDI (Capacitor Discharge Ignition)</h4>
+                                <p>CDI adalah sistem pengapian elektronik yang menggunakan kapasitor untuk menyimpan energi listrik dari spul dan melepaskannya secara tiba-tiba ke koil pengapian untuk menghasilkan tegangan tinggi. Sistem ini dikenal memiliki respon yang cepat dan percikan api yang kuat, sehingga cocok untuk mesin berputaran tinggi. CDI mengatur waktu pengapian secara mekanis atau elektronik sederhana.</p>
+                            </div>
+                            <div class="system-type-card">
+                                <h4>2. Sistem pengapian Transistor (TCI - Transistor Controlled Ignition)</h4>
+                                <p>Sistem ini menggunakan transistor untuk mengatur aliran listrik ke koil pengapian. TCI memberikan kontrol waktu pengapian yang lebih presisi dibandingkan sistem konvensional (platina), namun umumnya tidak sekuat CDI dalam menghasilkan tegangan.</p>
+                            </div>
+                            <h3>Karakteristik tiap jenis</h3>  
+                            <p>Karakteristik sistem pengapian CDI sebagai berikut:</p>
+                            <div class="system-type-card"> 
+                                <h4>1. CDI fokus pada pengapian, khususnya waktu dan kekuatan pengapian.</h4>
+                                <h4>2. Biasanya digunakan pada mesin pembakaran dalam dengan sistem pengapian konvensional.</h4>
+                                <h4>3. CDI menggunakan kapasitor dan transistor untuk menyimpan dan melepaskan energi pengapian..</h4>
+                                <h4>4. Lebih umum digunakan pada mesin dengan teknologi pengapian konvensional.\.</h4>
+                            </div>
+                            <p>Karakteristik sistem pengapian injeksi sebagai berikut</p> 
+                            <div class="system-type-card"> 
+                                <h4>1.	ECU terdiri dari berbagai komponen elektronik termasuk mikrokontroler, sensor-sensor, dan serangkaian sirkuit.</h4>
+                                <h4>2.	EFI (Electronic fuel injection) juga dilengkapi fuel injeksi yang memiliki keakuratan tinggi dalam menunjang emisi lebih resik.</h4>
+                                <h4>3.	EFI sistem injeksi bahan bakar adalah standar mesin kendaraan saat ini yang memiliki kelebihan engine performance yang sangat comfortable.</h4>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 4:
+                    title = "Sistem Kelistrikan Sepeda Motor";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan fungsi</h3>
+                            <p>Sistem kelistrikan motor adalah rangkaian komponen yang bertanggung jawab untuk menghasilkan, menyimpan, dan mendistribusikan listrik ke berbagai bagian motor. Secara umum, sistem ini memastikan bahwa motor dapat menyala, lampu berfungsi, dan perangkat elektronik lainnya bekerja dengan baik.</p>
+                            <p>Sistem kelistrikan pada sepeda motor mencakup sistem pengapian (ignition system) dan sistem penerangan (lighting system).</p>
+                            <p>Sistem penerangan terdiri dari :</p>
+                            <ol>
+                                <li>Lampu kepala/depan (headlight)</li>
+                                <li>Lampu belakang (taillight)</li>
+                                <li>Lampu rem (brake light)</li>
+                                <li>Lampu sein/tanda belok (turn signal lights)</li>
+                                <li>Lampu instrumen/indikator</li>
+                            </ol>
+                        </div>
+                        <div class="content-section">
+                            <h3>Jenis dan Klasifikasi Sistem Kelistrikan Sepeda Motor</h3>
+                            <div class="system-type-card">
+                                <h4>Jenis-jenis sistem kelistrikan (AC vs DC)</h4>
+                                <p><strong>Motor dengan Kelistrikan AC</strong></p>
+                                <p>Pada motor yang menggunakan kelistrikan AC, energi listrik pada lampu depan akan disuplai langsung oleh spul. Spul tersebut digerakkan oleh poros engkol dan seberapa besar arus yang diperlukan akan dikontrol oleh kiprok, agar bohlam tidak putus. Selain itu, lampu depan yang menggunakan kelistrikan AC baru bisa menyala jika mesin telah dihidupkan. Besar kecilnya arus kelistrikan sangat bergantung pada putaran mesin motor. Jika mesin berputar tidak cepat, maka lampu bagian depan akan meredup dan bahkan mati. Begitupun sebaliknya, jika mesin mengalami putaran, maka cahaya lampu akan terang. Oleh karena itu, pada sistem AC, saat mesin dalam kondisi langsam, cahaya pada lampu cenderung akan meredup. Lampu akan kembali terang setelah mesin kembali diputar di atas 2.000 rpm.</p>
+                                <p><strong>Motor dengan Kelistrikan DC</strong></p>
+                                <p>Kelistrikan DC energinya disuplai langsung oleh aki dan kiprok fungsinya hanya mengisi dan menjaga kestabilan arus. Suplai listrik pada arus kelistrikan DC dari aki telah dialirkan ke semua komponen motor sebelum mesin kendaraan dinyalakan. Oleh sebab itu, pada motor yang menggunakan kelistrikan DC, lampu bagian depannya akan menyala seketika saat kunci kontak diputar pada posisi ON. Ketika mesin kendaraan dinyalakan, secara otomatis listrik akan bertambah dan nyala lampu tidak akan meredup. Lampu depan juga akan terang secara maksimal meskipun tanpa putaran mesin. Namun, pada kelistrikan DC seperti ini, dibutuhkan arus pengisian yang lumayan besar supaya aki tidak tekor. Hal ini karena biasanya kapasitas ampere yang dibutuhkan lebih besar dari kapasitas sistem AC. Pada arus DC umumnya telah dilengkapi model fullwave. Karena itu, segala energi listrik yang dibutuhkan telah disuplai oleh aki. Sedangkan spul hanya berfungsi mengisi arus yang mengalir ke aki. Meski demikian, perlu diketahui bahwa tidak semua motor yang menggunakan kelistrikan DC dilengkapi oleh fullwave. Namun, jika arusnya telah fullwave maka sudah bisa dipastikan motor tersebut menggunakan kelistrikan DC. Pada dasarnya, semua sumber kelistrikan yang ada pada motor DC berasal dari aki. Spul hanya bertugas mengisi arus yang disalurkan ke aki. Namun, lampu depan motor DC zaman sekarang telah banyak yang menggunakan jenis LED (Light Emitting Diode). Jika ada motor yang menggunakan lampu LED, maka bisa dipastikan motor tersebut menggunakan arus kelistrikan DC. Hal ini dikarenakan lampu jenis LED sangat membutuhkan kelistrikan yang stabil. Oleh karena itu, arus kelistrikan sangat mengandalkan listrik yang bersumber dari aki.</p>
+                            </div>
+                        
+                    </div>
+                    `;
+                    break;
+                case 5:
+                    title = "Sistem Transmisi dan Kopling";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan Fungsi Transmisi</h3>
+                            <p>Transmisi merupakan salah satu komponen dalam sistem pengalihan tenaga yang berfungsi untuk memperoleh variasi momen dan kecepatan sesuai dengan situasi jalan dan keadaan beban, yang umumnya memakai perbandingan roda gigi. Prinsip utama transmisi adalah dengan mengubah kecepatan rotasi suatu poros mencapai kecepatan rotasi yang diinginkan.</p>
+                            <p>Fungsi transmisi adalah untuk mengatur perbedaan putaran antara mesin dengan putaran poros yang keluar dari transmisi. Pengaturan putaran ini dimaksudkan agar kendaraan dapat bergerak sesuai beban dan kecepatan kendaraan.</p>
+                        </div>
+                        <div class="content-section">
+                            <h3>Definisi dan Fungsi Sistem Kopling</h3>
+                            <p>Sistem kopling pada sepeda motor adalah mekanisme pemutus dan penghubung tenaga mesin ke sistem transmisi. Kopling berfungsi meneruskan dan memutuskan putaran dari poros engkol ke transmisi (persneling) ketika mulai atau pada saat mesin akan berhenti atau memindahkan gigi. Umumnya kopling yang digunakan pada sepeda motor adalah kopling tipe basah dengan plat ganda. Kopling tipe basah dengan plat ganda tercelup oleh pelumas/oli.</p>
+                        </div>
+                        <div class="content-section">
+                            <h3>Jenis dan Klasifikasi Transmisi</h3>
+                            <h4>Jenis-jenis transmisi</h4>
+                            <div class="system-type-card">
+                                <h4>1. Transmisi Manual</h4>
+                                <p>Transmisi manual pada sepeda motor adalah sistem pemindah tenaga yang berfungsi untuk mengatur perbandingan putaran mesin dengan kecepatan roda sesuai kebutuhan pengendara. Transmisi manual memanfaatkan gigi-gigi sebagai penghubung. Tipe transmisi yang umum digunakan pada sepeda motor adalah tipe constant mesh, yaitu untuk dapat bekerjanya transmisi harus menghubungkan gigi-giginya yang berpasangan. Untuk menghubungkan gigi-gigi tersebut digunakan gerigi pemilih gigi/gear persneling (gear change lever).</p>
+                            <img src="/foto/transmisi manual.png" alt="Transmisi Manual">
+                                </div>
+                            <div class="system-type-card">
+                                <h4>2. Transmisi Semi Otomatis</h4>
+                                <p>Transmisi semi otomatis adalah transmisi yang menggabungkan sistem manual dan otomatis pada sepeda motor. Transmisi jenis ini biasanya digunakan pada motor bebek yang tidak menggunakan tuas kopling.</p>
+                            <img src="/foto/transmisi semi otomatis.jpg" alt="Transmisi Semi Otomatis">
+                                </div>
+                            <div class="system-type-card">
+                                <h4>3. Transmisi Otomatis (CVT)</h4>
+                                <p>Transmisi otomatis adalah transmisi kendaraan yang pengoperasiannya dilakukan secara otomatis dengan memanfaatkan gaya sentrifugal. Transmisi yang digunakan yaitu transmisi otomatis "V" belt atau yang dikenal dengan CVT (Continuous Variable Transmission). CVT adalah sistem transmisi daya dari mesin menuju ban belakang menggunakan sabuk yang menghubungkan antara drive pulley dengan driven pulley menggunakan prinsip gaya gesek. Transmisi jenis ini digunakan pada sepeda motor matic.</p>
+                            <img src="/foto/CVT.jpg" alt="Transmisi Otomatis">
+                                </div>
+                        </div>
+                    `;
+                    break;
+                // --- KONTEN BARU DIMULAI DI SINI ---
+                case 6:
+                    title = "Sistem Suspensi dan Rem";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan Fungsi</h3>
+                            <p>Sistem suspensi merupakan bagian dari kendaraan yang menghubungkan bagian bodi kendaraan dengan roda. Sistem suspensi pada sepeda motor berfungsi untuk menyerap getaran dan kejutan yang diterima kendaraan dari permukaan jalan, menjaga keseimbangan kendaraan saat berbelok atau menikung dan saat mengerem. Sistem suspensi membantu pengendara untuk meningkatkan keamanan dan kenyamanan saat berkendara.</p>
+                            <h3>Definisi dan Fungsi Sistem Rem</h3>
+                            <p>Sistem rem pada kendaraan merupakan sistem yang sangat vital. Sistem rem berfungsi untuk memperlambat dan juga menghentikan laju kendaraan. Pada sistem rem memanfaatkan gaya gesek yang dimana kampas rem akan menggesekkan kampas rem pada tromol atau pada cakram. Sistem ini sangat penting karena jika terjadi kegagalan saat pengereman akan menimbulkan bahaya untuk keselamatan.</p>
+                            <h4>Jenis sistem Suspensi:</h4>
+                            <div class="system-type-card">
+                                <h4>1. Suspensi Parallel Fork</h4>
+                                <p>Suspensi jensi ini erdapat pada suspensi yang ada pada kendaraan keluaran sperti vespa. Pada kotruksinya terdapat dua buah tabung yang ada di belakang untuk menyangga seluruh bagian roda depan dan yang ada di bagian depan yang terhubung dengan poros roda  terdapat pegas berfungsi sebagai peredam.</p>
+                                <img src="/foto/Suspensi Parallel Fork.jpg" alt="Suspensi Parallel Fork.jpg">
+                            </div>
+                            <div class="system-type-card">
+                                <h4>2. Suspensi Teleskopik</h4>
+                                <p>Suspensi teleskopik merupakan suspensi yang paling digunakan pada sepeda motor bebek dan matic. Terdapat dua tabung pada suspensi ini, yaitu inner tube/slide fork yang tersambung dengan setang kemudi dan outter tube/silder yang terpasang dengan roda. Peredaman terjadi pada outter tube/slider yang di dalamnya terdapat pegas dan cairan fluida suspensi.</p>
+                                <img src="/foto/teleskopik.jpg" alt="Teleskopik">
+                            </div>
+                              <div class="system-type-card">
+                                <h4>3. Suspensi Upside Down</h4>
+                                <p>Suspensi Upside Down hampir sama dengan suspensi teleskopik dengan outter tube berada di bawah. Suspensi Upside Down memiliki kontruksi terbalik dari teleskopik biasa. Dimana outter tube/slider berada di atas dan inner tube/slide fork berada di bawah. Suspensi Upside Down memberikan handling yang lebih baik daripada suspensi teleskopik biasa.</p>
+                                <img src="/foto/suspensi up down.jpg." alt="suspensi upside down">
+                            </div>
+                            <div class="system-type-card">
+                                <h4>4.	Suspensi Swing Arm</h4>
+                                <p>Suspensi swing arm pada sepeda motor merupakan suspensi belakang  yang menghubungkan antara roda dengan rangka kendaraan menggunakan lengan ayun. Suspensi swing arm terbagi menjadi 3 diantaranya mono shock dual swing arm, dual shock dual swing arm, dan mono shock single swing arm.</p>
+                                <oi>a.	Mono shock dual swing arm.</oi>
+                                <p>Mono shock dual swing arm memiliki satu shock yang terhubung dengan swing arm ganda yang mengapit roda belakang. Suspensi tipe ini biasanya digunakan pada motor sport.</p>
+                                <img src="/foto/mono.jpg." alt="mono shock dual swing arm">
+                                <oi>b.	Dual shock dual swing arm.</oi>
+                                <p>Tipe ini memiliki dua shock yang berdiri vertikal diatas swing arm.</p>
+                                <img src="/foto/dual shock dual swing arm.jpg." alt="Dual shock dual swing arm">
+                                <oi>c.	Mono shock single swing arm</oi>
+                                <p>Tipe ini biasanya banyak digunakan pada motor matic dimana hanya ada satu shock dan swing arm yang letaknya disebelah kiri.</p>
+                                <img src="/foto/Mono shock single swing arm.jpg." alt="Mono shock single swing arm">
+                            </div>
+                            <div class="system-type-card">
+                                <h4>5.	Suspensi plunger</h4>
+                                <p>Suspensi ini merupakan tipe lama yang sekarang sudah tergantikan oleh tipe swing arm. Tipe plunger ini memanfaatkan mekanisme lengan geser vertikal untuk meredam getaran dan hentakan dari permukaan jalan.</p>
+                                 <img src="/foto/Suspensi plunger.jpg" alt="Suspensi plunger">
+                            </div>
+                            <h4>Jenis dan Klasifikasi sistem Rem:</h4>
+                            <div class="system-type-card">
+                                <h4>1. Rem Tromol (Drum Brake)</h4>
+                                <p>Pada jenis ini, rem memanfaatkan gaya gesek antara sepatu rem dengan tromol. Ketika tuas rem ditekan sepatu rem akan mengembang dan menggesek tromol sehingga bisa memperlambat putaran.</p>
+                                <img src="/foto/tromol.jpg" alt="Rem Tromol">
+                            </div>
+                            <div class="system-type-card">
+                                <h4>2. Rem Cakram (Disc Brake)</h4>
+                                <p>Rem cakram memanfaatkan gaya gesek yang terdiri dari disc brake yang akan ditekan oleh kampas rem yang didorong piston yang ada pada kaliper. Sistem ini memberikan daya cengkram jauh lebih baik, lebih stabil saat basah, dan panas yang dihasilkan lebih mudah dihilangkan. Ini adalah standar untuk rem modern.</p>
+                                <img src="/foto/rem cakram.jpg" alt="Rem Cakram">
+                            </div>
+                            <div class="system-type-card">
+                                <h4>3. ABS (Anti-lock Braking System)</h4>
+                                <p>Bukan jenis rem, melainkan sistem tambahan untuk rem cakram. ABS menggunakan sensor untuk memantau putaran roda. Saat pengendara mengerem terlalu keras hingga roda hampir terkunci, sistem ini akan secara cepat melepaskan dan menjepit rem kembali (menggetarkan tuas rem). Ini mencegah roda terkunci, memungkinkan pengendara untuk tetap bisa bermanuver dan menghindari slip.</p>
+                                <img src="/foto/rem abs.jpeg" alt="Sistem Rem ABS">
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 7:
+                    title = "Mesin";
+                    content = `
+                        <div class="content-section">
+                            <h3>Definisi dan Fungsi Mesin</h3>
+                            <p>Mesin pada sepeda motor adalah sebuah perangkat kompleks yang berfungsi sebagai sumber tenaga penggerak utama (prime mover). Prinsip kerjanya adalah mengubah energi kimia yang tersimpan dalam bahan bakar menjadi energi panas melalui proses pembakaran, dan kemudian mengubah energi panas tersebut menjadi energi mekanik (gerak) untuk memutar roda belakang.</p>
+                            <p>Secara umum, mesin sepeda motor adalah jenis mesin pembakaran dalam (Internal Combustion Engine), di mana proses pembakaran bahan bakar dan udara terjadi di dalam ruang tertutup yang disebut ruang bakar (combustion chamber)</p>
+                        </div>
+                        <div class="content-section">
+                            <h3>Fungsi utama mesin meliputi:</h3>
+                            <ol>
+                                <li>Menghasilkan Tenaga: Menciptakan daya melalui siklus pembakaran untuk menggerakkan kendaraan dari kondisi diam hingga mencapai kecepatan yang diinginkan.</li>
+                                <li>Mengatur Kecepatan: Melalui sistem throttle (gas), pengendara dapat mengatur jumlah campuran bahan bakar dan udara yang masuk ke mesin, sehingga dapat mengontrol tenaga dan kecepatan putaran mesin (RPM).</li>
+                                <li>Sumber Tenaga Kelistrikan: Mesin juga memutar komponen sistem pengisian (seperti alternator/spul) untuk menghasilkan listrik yang akan mengisi aki dan menyuplai kebutuhan listrik komponen lain seperti lampu, klakson, dan sistem pengapian.</li>
+                            </ol>
+                        </div>
+                        <div class="content-section">
+                            <h3>Jenis dan Klasifikasi:</h3>
+                            <p>Klasifikasi ini didasarkan pada evolusi teknologi, terutama pada sistem pemasukan bahan bakar dan sistem pengapian.</p>
+                            <ol>
+                                <io>1.Sistem Konvensional (Karburator).</io>
+                                    <p>Sistem ini merupakan teknologi yang lebih lama dan mengandalkan komponen mekanis untuk mencampur udara dan bahan bakar</p>
+                                    <p>•Sistem Bahan Bakar: Menggunakan karburator.</p>
+                                        <ol>Perangkat ini bekerja berdasarkan prinsip Bernoulli, di mana kecepatan aliran udara yang tinggi di dalam venturi akan menciptakan tekanan rendah yang mampu menyedot bahan bakar dari mangkuk karburator.</ol>
+                                    <p>•Sistem Pengapian</p>
+                                        <ol>Umumnya menggunakan sistem platina (contact point) atau CDI (Capacitor Discharge Ignition) analog. Platina bekerja secara mekanis untuk memutus dan menyambungkan arus primer koil, sedangkan CDI analog menggunakan kapasitor untuk menyimpan dan melepaskan arus listrik tegangan tinggi.</ol>
+                                <io>2.Sistem Modern (Injeksi Bahan Bakar/Fuel Injection - FI) Sistem ini merupakan teknologi yang lebih baru dan dikendalikan secara elektronik untuk presisi yang lebih tinggi.</io>
+                                    <p>•Sistem Bahan Bakar: Menggunakan karburator.</p>
+                                        <ol>Menggunakan sistem Injeksi Bahan Bakar Elektronik (Electronic Fuel Injection - EFI). Sistem ini menyemprotkan bahan bakar langsung ke intake manifold atau ruang bakar dengan tekanan tinggi melalui injektor. Volume dan waktu semprotan diatur oleh unit kontrol elektronik (ECU/ECM) berdasarkan data dari berbagai sensor.</ol>
+                                    <p>•Sistem Pengapian</p>
+                                        <ol>Menggunakan sistem pengapian terprogram (fully transistorized atau mapped ignition) yang dikontrol oleh ECU. Waktu pengapian (ignition timing) diatur secara dinamis oleh ECU berdasarkan putaran mesin (RPM), bukaan gas (throttle position), suhu mesin, dan data sensor lainnya.</ol>
+                            <ol>
+                        </div>
+                    <div class="content-section">
+                      <h3>Komponen Utama Mesin</h3>
+                      <p>1. Blok silinder</p>
+                      <img src="/foto/Blok silinder.jpg" alt="Blok silinder">
+                      <p>Berfungsi sebagai tempat utama berlangsungnya proses pembakaran dan jalannya piston naik turun. Komponen ini juga menjadi rangka utama mesin yang menampung sistem pendingin, pelumasan, serta menopang kepala silinder di bagian atas dan poros engkol di bagian bawah.</p>
+                      <p>2. Kepala silinder (cylinder head)</p>
+                      <img src="/foto/kepala silinder.jpg" alt="Kepala silinder">
+                      <p>Menutup bagian atas blok silinder dan membentuk ruang bakar. Di dalamnya terdapat dudukan katup, busi, dan saluran masuk serta buang, sehingga berperan penting dalam proses pembakaran yang efisien.</p>
+                      <p>3. Piston </p>
+                      <img src="/foto/piston.jpg" alt="piston">
+                      <p>Mengubah tekanan hasil pembakaran menjadi gaya gerak mekanik. Piston bergerak naik turun di dalam silinder, mendorong poros engkol melalui batang piston untuk menghasilkan putaran mesin.</p>
+                      <p>4. Ring Piston </p>
+                      <img src="/foto/ring piston.jpg" alt="ring piston">
+                      <p>Dipasang pada alur piston dan berfungsi menjaga tekanan kompresi agar tidak bocor ke bak oli serta mencegah oli masuk ke ruang bakar. Tanpa ring piston yang baik, tenaga mesin akan menurun dan konsumsi oli meningkat.</p>
+                      <p>5. Batang Piston(Connecting Rod) </p>
+                      <img src="/foto/Batang Piston(Connecting Rod).jpg" alt="Batang Piston(Connecting Rod)">
+                      <p>Menghubungkan piston dengan poros engkol dan meneruskan gaya dari gerak naik-turun piston menjadi gaya putar pada poros engkol. Komponen ini harus kuat dan tahan terhadap gaya tekan tinggi.</p>
+                      <p>6. Poros engkol (crankshaft) </p>
+                      <img src="/foto/Poros engkol (crankshaft).jpg" alt="Poros engkol (crankshaft)">
+                      <p>Mengubah gerak bolak-balik piston menjadi gerak putar untuk menggerakkan roda gila (flywheel) dan sistem transmisi. Poros engkol juga menyeimbangkan kerja piston agar putaran mesin halus.</p>
+                      <p>7. Katup (valve)</p>
+                      <img src="/foto/Katup (valve).jpg" alt="Katup (valve)">
+                      <p> Mengatur keluar dan masuknya campuran udara-bahan bakar serta gas buang dari ruang bakar. Katup masuk dan katup buang bekerja secara bergantian sesuai urutan langkah mesin.</p>
+                      <p>8. Noken as (camshaft)</p>
+                      <img src="/foto/Noken as (camshaft).jpg" alt="Noken as (camshaft)">
+                      <p>Bertugas menggerakkan katup sesuai waktu yang ditentukan oleh posisi poros engkol. Camshaft berputar setengah kecepatan crankshaft agar waktu buka-tutup katup sesuai siklus empat langkah.</p>
+                      <p>9. Radiator</p>
+                      <img src="/foto/Radiator.jpg" alt="Radiator">
+                      <p>Mendinginkan cairan pendingin yang membawa panas dari mesin. Radiator menjaga suhu kerja mesin agar stabil dan mencegah overheat.</p>
+                      <p>10. Pompa air (water pump)</p>
+                      <img src="/foto/Pompa air (water pump).jpg" alt="Pompa air (water pump)">
+                      <p> Mensirkulasikan cairan pendingin dari radiator ke seluruh blok mesin dan kembali lagi, memastikan pendinginan berjalan merata.</p>
+                      <p>11. Pompa oli</p>
+                      <img src="/foto/Pompa oli.jpg" alt="Pompa oli">
+                      <p> Menyebarkan oli ke semua bagian mesin yang bergerak agar gesekan berkurang, suhu turun, dan umur pakai komponen meningkat.</p>
+                      <p>12. Filter oli</p>
+                      <img src="/foto/Filter oli.jpg" alt="Filter oli">
+                      <p>Menyaring kotoran atau partikel logam dari oli sebelum bersirkulasi kembali ke mesin, sehingga pelumasan tetap bersih dan efisien.</p>
+                      <p>13. Karburator / Injektor</p>
+                      <img src="/foto/kabru.jpg" alt="Karburator / Injektor">
+                      <p>Mencampurkan bahan bakar dan udara dalam perbandingan yang tepat agar pembakaran sempurna. Sistem injeksi lebih presisi karena dikontrol oleh ECU.</p>
+                      <p>14. Tangki bahan bakar</p>
+                      <img src="/foto/Tangki bahan bakar.gif" alt="Tangki bahan bakar">
+                      <p>Menyimpan bahan bakar dan menyalurkannya ke sistem suplai melalui pompa bahan bakar. Tangki dilengkapi ventilasi dan saringan untuk menjaga kebersihan bahan bakar.</p>
+                      <p>15. Busi (spark plug)</p>
+                      <img src="/foto/Busi (spark plug).gif" alt="Busi (spark plug)">
+                      <p> Menghasilkan loncatan api untuk menyalakan campuran udara dan bahan bakar di ruang bakar. Letaknya di kepala silinder dan bekerja setiap langkah tenaga.</p>
+                      <p>16. Koil pengapian (ignition coil)</p>
+                      <img src="/foto/Koil pengapian (ignition coil).jpg" alt="Koil pengapian (ignition coil)">
+                      <p> Mengubah arus listrik tegangan rendah dari baterai menjadi tegangan tinggi yang dibutuhkan oleh busi agar terjadi percikan api.</p>
+                      <p>17. CDI / ECU (Capacitor Discharge Ignition / Electronic Control Unit)</p>
+                      <img src="/foto/CDI.jpg" alt="CDI / ECU (Capacitor Discharge Ignition / Electronic Control Unit)">
+                      <p>Mengatur waktu pengapian dan sistem injeksi berdasarkan data sensor, agar mesin bekerja efisien di setiap kondisi putaran.</p>
+                   </div>
+                
+                    `;
+                    break;
+                case 8:
+                    title = "Sistem Kemudi, Rangka, Dan Ban";
+                    content = `
+                    <div class="content-section">
+                            <h2>Definisi dan Fungsi</h2>
+                            <h3>Sistem Kemudi</h3>
+                            <p>Sistem kemudi pada sepeda motor adalah komponen penting yang mengendalikan arah laju motor dan menopang beban motor serta pengendaranya. Sistem ini berfungsi untuk menghubungkan gerakan tangan pengendara pada stang kemudi (stang) dengan roda depan sehingga motor dapat diarahkan ke kiri atau kanan dengan mudah dan stabil.</p>
+                            <p>Sistem kemudi berfungsi untuk mengendalikan/mengontrol arah sepeda motor sehingga arah jalannya sepeda motor sesuai dengan kehendak pengemudi. Tenaga untuk mengendalikan arah kendaraan mempergunakan tenaga tangan, yang diteruskan ke roda melalui batang kemudi (stang) dan garpu depan (fork).</p>
+                            <h3>Rangka</h3>
+                            <p>Rangka/chassis sepeda motor adalah komponen utama yang menjadi tulang punggung atau struktur dasar kendaraan. Rangka berfungsi menopang seluruh komponen sepeda motor, mulai dari mesin, sistem kemudi, suspensi, roda, hingga pengendara dan penumpang. Tanpa rangka yang kuat dan kokoh, sepeda motor tidak dapat menjaga kestabilan, kekuatan, maupun kenyamanan saat digunakan.</p>
+                            <p>Rangka sepeda motor berfungsi sebagai penopang utama yang menahan seluruh beban kendaraan, mulai dari mesin, sistem kemudi, suspensi, tangki, roda, pengendara hingga penumpang. Selain itu, rangka juga memberikan bentuk dan konstruksi sehingga sepeda motor memiliki desain dan ukuran yang sesuai.</p>
+                            <h3>Ban</h3>
+                            <p>Ban adalah bagian penting dari sebuah kendaraan yang menutupi velg roda dan digunakan untuk melindungi roda dari aus dan kerusakan, mengurangi getaran yang disebabkan ketidakteraturan permukaan jalan, serta memberikan kestabilan antara kendaraan dan tanah untuk meningkatkan percepatan dan mempermudah pergerakan.</p>
+                            <p>Ban pada kendaraan sepeda motor berfungsi sebagai penopang berat sepeda motor dan pengendara serta menyerap guncangan dari permukaan jalan sebelum diserap lagi oleh suspensi. Tujuannya, agar berkendara terasa lebih nyaman. Fungsi lainnya, meneruskan gaya gerak dan pengereman ke permukaan jalan, serta menjadi pengontrol arah kendaraan.</p>
+                        </div>
+                    <h2>Jenis dan Klasifikasi</h2>
+                    <h3>Sistem Kemudi</h3>
+                    <p>Sistem kemudi memiliki bebrapa jenis baik itu pada sistem kemudi konvesional dan modern . berikut jenis dan karakteristik sistem pengemudi konvesional dan modern.</p>
+                    <h2>Berdasarkan jenis batang kemudi:</h2>
+                    <img src="/foto/Batang Kemudi Jenis Tubular.png" alt="Batang Kemudi Jenis Tubular">
+                    <p>Berbentuk pipa, umum dipakai pada banyak merk sepeda motor seperti Honda CB, GL, CG, dan Yamaha RX. Batang ini berfungsi sebagai pegangan dan dudukan beberapa komponen seperti lampu depan, kaca spion, dan tuas rem.</p>
+                    <h2>Batang Kemudi Jenis Pressed Steel:</h2>
+                    <img src="/foto/Batang Kemudi Jenis Tubular.png" alt="Batang Kemudi Jenis Tubular">
+                    <p>Jenis ini digunakan pada sepeda motor dengan suspensi depan tipe link. Sebenarnya jenis pressed steel mempunyai susunan bentuk dan fungsi yang sama dengan jenis tubular, hanya saja jenis pressed steel Terbuat dari pelat baja yang dipres, biasanya digunakan pada tipe motor bebek (tipe cup) seperti Honda C50/70 atau C90. Bentuk dan fungsinya mirip tubular tetapi dengan konstruksi berbeda.</p>
+                    <h2>Rangka</h2>
+                    <p>Rangka pada sepeda motor itu ada banyak jenisnya. Jenis rangka tersebut tergatung pada pabrikan motornya.</p>
+                    <h3>Berikut adalah jenis- jenis rangka antara lain:</h3>
+                    <ol>
+                        <io>1.	Rangka Backbone</io>
+                        <img src="/foto/Rangka Backbone.jpg" alt="Rangka Backbone">
+                        <p>Karakteristik dari kerangka ini adalah Satu batang utama dari kepala stang hingga swingarm. Kelebihannya ringan dan desain yang sederhana. Kekurangan dari rangka ini ialah kekakuan torsi yang terbatas.</p>
+                        <io>2.	Rangka Double Cradle </io>
+                        <img src="/foto/Rangka Double Cradle.jpg" alt="Rangka Double Cradle ">
+                        <p>Karakteristiknya adalah Dua batang utama membentuk kerangka ganda. Kelebihan dari rangka ini yaitu stabil dan kuat menopang beban yang besar.</p>
+                        <p>Kekurangannya berat dan menurunkan akselerasi saat berkendara.</p>
+                        <io>3.	Rangka Diamond Frame</io>
+                        <img src="/foto/Rangka Diamond Frame.jpg" alt="Rangka Diamond Frame">
+                        <p>Kelebihan rangka ini terletak pada konstruksinya yang tidak terlalu rumit dan lebih hemat biaya produksi. Hal ini karena tabung atas dan bawahnya menyatu, membentuk struktur segitiga seperti berlian. Namun, kekurangan rangka ini adalah bobotnya yang cenderung lebih berat, sehingga dapat memengaruhi kinerja dan konsumsi bahan bakar.</p>
+                        <io>4.	Rangka Trellis Frame</io>
+                        <img src="/foto/Rangka Trellis Frame.jpg" alt="Rangka Trellis Frame">
+                        <p>Rangka ini memiliki karakteristik pipa-pipa logam yang saling menyilang menyerupai jaring.Kelemahan rangka ini terletak pada sambungannya yang rumit dan perawatannya yang lebih sulit. Namun, rangka ini juga memiliki kelebihan, yaitu bobotnya yang ringan</p>
+                        <io>5.	Rangka Perimeter Frame</io>
+                        <img src="/foto/Rangka Perimeter Frame.jpg" alt="Rangka Perimeter Frame">
+                        <p>Rangka ini memiliki karakteristik yang membungkus mesin dan sasis tengah. Kelebihannya adalah kuat dan memiliki distribusi bobot yang ideal, namun kelemahannya terletak pada biaya produksi yang tinggi.</p>
+                        <io>6.	Rangka Underbone</io>
+                        <img src="/foto/Rangka Underbone.jpg" alt="Rangka Underbone">
+                        <p>Rangka ini memiliki karakteristik bentuk yang terbuka di bagian tengah, dengan desain step-thru. Kelebihannya adalah ruang penyimpanan yang lebih besar, kekuatan dan ketahanan yang baik, serta perawatannya yang mudah. Namun, kelemahannya adalah kurang kaku saat digunakan pada kecepatan tinggi, bobotnya yang lebih berat, dan masih rentan terhadap karat.</p>
+                    <ol>
+                <h3>Ban</h3>
+                <p>Secara umum, sistem ban sepeda motor dapat dikelompokkan berdasarkan konstruksi internal dan cara penahan udaranya. Dua kategori utama adalah ban konvensional (tubetype) dan ban modern (tubeless).</p>
+                <ol>
+                    <io>1. Ban tubetype (konvensional)</io>
+                    <img src="/foto/Ban tubetype (konvensional).jpg" alt="Ban tubetype (konvensional)">
+                    <p>Ban tubetype, sering disebut sebagai ban "konvensional" atau ban "pakai ban dalam," adalah jenis ban yang paling lama digunakan dan masih umum ditemukan pada sepeda motor entry-level, motor bebek, motor matic kecil, dan beberapa motor trail atau klasik.</p>
+                    <io>2. Ban tubeless (modern)</io>
+                    <img src="/foto/Ban tubeless (modern).jpg" alt="Ban tubeless (modern)">
+                    <p>Ban tubeless adalah inovasi yang menghilangkan kebutuhan akan ban dalam. Udara langsung ditahan di antara ban luar dan pelek. Sistem ini menjadi standar pada sebagian besar sepeda motor modern, terutama motor matic kelas menengah ke atas, motor sport, motor touring, dan motor besar lainnya.</p>
+                <ol>
+            
+                         
+
+
+
+                    `;
+                    break;
+                // --- KONTEN BARU BERAKHIR DI SINI ---
+                default:
+                    title = "Bab Tidak Tersedia";
+                    content = "<p>Maaf, konten untuk bab ini belum tersedia.</p>";
+            }
+
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('chapterModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('chapterModal').style.display = 'none';
+        }
+
+        // Tutup modal jika pengguna mengklik di luar modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('chapterModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
